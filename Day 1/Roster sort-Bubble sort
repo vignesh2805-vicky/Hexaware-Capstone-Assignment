@@ -1,0 +1,38 @@
+class Main {
+
+    static void sortRoster(String[] students) {
+
+        for (int i = 0; i < students.length - 1; i++) {
+
+            for (int j = 0; j < students.length - 1 - i; j++) {
+
+                if (students[j].compareToIgnoreCase(students[j + 1]) > 0) {
+
+                    String temp = students[j];
+
+                    students[j] = students[j + 1];
+
+                    students[j + 1] = temp;
+                }
+            }
+        }
+
+        System.out.println("Sorted Student Roster:");
+
+        for (int i = 0; i < students.length; i++) {
+            System.out.println(students[i]);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        String[] students = {
+            "Abi", "Vicky", "Vijay",
+            "Hari", "Ravi", "Naveen", "Siva"
+        };
+
+        sortRoster(students);
+    }
+}
+
+

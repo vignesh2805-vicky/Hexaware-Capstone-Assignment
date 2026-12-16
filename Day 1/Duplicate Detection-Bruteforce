@@ -1,0 +1,49 @@
+class Main {
+
+    static void detectDuplicates(String[] students, String[] courses) {
+
+        boolean duplicateFound = false;
+
+        for (int i = 0; i < students.length; i++) {
+
+            for (int j = i + 1; j < students.length; j++) {
+
+                if (students[i].equalsIgnoreCase(students[j])
+                    && courses[i].equalsIgnoreCase(courses[j])) {
+
+                    System.out.println("Duplicate Enrollment Found!");
+                    System.out.println("Student: " + students[i]);
+                    System.out.println("Course: " + courses[i]);
+
+                    duplicateFound = true;
+                }
+            }
+        }
+
+        if (!duplicateFound) {
+            System.out.println("No Duplicate Enrollment Found!");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        String[] students = {
+            "Abi", "Vicky", "Vijay",
+            "Vicky", "Ravi", "Arun"
+        };
+
+        String[] courses = {
+            "Java", "C", "Java",
+            "C", "Java", "C", "Python"
+        };
+
+        detectDuplicates(students, courses);
+    }
+}
+
+
+
+
+
+ 
+ 
